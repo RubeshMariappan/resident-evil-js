@@ -2,8 +2,7 @@
 
 A browser-based, turn-based survival horror mini-game inspired by **Resident Evil**. Play as **Grace**, equipped with the **Requiem** handgun and **Green Herbs**, to survive a tense encounter against an **Alpha Zombie**.
 
-![Game Screenshot](./screenshots/gameplay.png)
-*(Tip: Save a screenshot of your game inside a `screenshots` folder named `gameplay.png`, or remove this line until you add one!)*
+![Resident Evil Gameplay](./screenshots/gameplay.png)
 
 ---
 

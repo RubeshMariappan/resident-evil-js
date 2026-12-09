@@ -1,16 +1,11 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Resident Evil: Turn-Based Combat Clone
 
-Currently, two official plugins are available:
+A browser-based, turn-based survival horror mini-game inspired by Resident Evil. Play as Grace equipped with the Requiem handgun and Green Herbs to survive an encounter against an Alpha Zombie.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Features
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+• Turn-Based Combat: Strategic shooting and delayed enemy counterattacks.
+• Resource Management: Limited Requiem bullets and Green Herbs for healing.
+• Persistent Battle Log: Saves combat history automatically using localStorage.
+• Version History: v1.0.0 (Core JavaScript/React functionality) | v2.0.0 (Styled UI overhaul).

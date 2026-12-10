@@ -2,6 +2,9 @@ import React from "react"
 import { useState } from "react"
 import { useEffect } from "react"
 import "./App.css"
+import FighterCard from "./components/FighterCard.jsx"
+import Controls from "./components/Controls.jsx"
+import CombatLog from "./components/CombatLog.jsx"
 
 function App() {
 
@@ -11,6 +14,7 @@ function App() {
   const [greenHerb, setGreenHerb] = useState(2);
   const [turnState, setTurnState] = useState("neutral");
   const [actionStatus, setActionStatus] = useState("[ Combat : Ready to shoot ]")
+  const [isEnemyCard ,setEnemyCard] = useState(true);
 
   //battleHistory
 
@@ -56,6 +60,7 @@ function App() {
     setGreenHerb((prev) => Math.max(0, prev - 1));
   }
 
+
   function enemyAttack() {
 
 
@@ -91,6 +96,8 @@ function App() {
     setCombatLog([]);
 
   }
+
+
 
   function resetBattle() {
     setEnemyHealth(100);
@@ -141,46 +148,21 @@ function App() {
   return (
     <div className="game-container">
 
-      <div className="game-title">
-        <h2>Resident Evil</h2>
-      </div>
+      <div className="game-title"> <h2>Resident Evil</h2> </div>
 
+      
       {/*Enemy Card - Fighter Card*/}
-      <div className="fighter-card">
-        <div className="fighter-header">
-          <h2>Alpha Zombie</h2>
-          <span className="hp-text">{enemyHealth}/100 HP</span>
-        </div>
-
-        <div className="health-bar-bg">
-          <div className="health-bar-fill enemy-fill" style={{ width: `${enemyHealth}%` }}>
-
-          </div>
-        </div>
-
-
-        <div className="zombie-sprite">[ ◉  ◉ ]</div>
-
+      <div>
+      <FighterCard name="Alpha Zombie" health={enemyHealth} isEnemy ={true} ></FighterCard>
       </div>
-
 
       {/*Status Bar */}
 
       <div className="status-banner">{actionStatus}</div>
 
       {/*Player Card - Grace*/}
-      <div className="fighter-card">
-
-        <div className="fighter-header">
-             <h2>Grace</h2>
-             <span className="hp-text">{graceHealth}/100 HP</span>
-        </div>
-
-       <div className="health-bar-bg">
-        <div className="health-bar-fill player-fill" style={{width:`${graceHealth}%`}}></div>
-       </div>
-
-      </div>
+      
+      <FighterCard name="Grace" health={graceHealth} isEnemy={false}></FighterCard>
 
 
       <div className="inventory-bar">
@@ -190,36 +172,20 @@ function App() {
       </div>
 
 
-      <div className="controls">
-
-
-          <button className="btn btn-shoot" onClick={() => setTurnState("player")} disabled={!canShoot}>Shoot</button>
-          <button className="btn btn-heal" onClick={handleHeal} disabled={!canHeal}>Heal</button>
-          <button className="btn btn-secondary" onClick={clearSaveData}>Clear Saved Data</button>
-          <button className="btn btn-secondary" onClick={resetBattle}>Reset Battle</button>
-
+        <Controls
+            onShoot={()=>setTurnState("player")}
+            onHeal ={handleHeal}
+            onClearData={clearSaveData}
+            canShoot={canShoot}
+            canHeal={canHeal}
+            onReset={resetBattle}
         
-      </div>
-
-      <div className="log-box">
-        <h3>COMBAT LOG </h3>
         
+        ></Controls>
+    
 
-      <ul className="log-list">
 
-        {combatLog.map((combat) =>
-
-          <li className="log-item" key={combat.id}>
-            <span>Turn: <strong>{combat.Turn.toUpperCase()} </strong></span>
-            <span>Damage:<strong>{combat.Damage}</strong></span>
-          </li>
-
-        )}
-
-      </ul>
-
-      </div>
-
+      <CombatLog combatLogData={combatLog}></CombatLog>
 
     </div>
   )

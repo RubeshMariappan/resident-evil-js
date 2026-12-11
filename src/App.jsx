@@ -14,7 +14,6 @@ function App() {
   const [greenHerb, setGreenHerb] = useState(2);
   const [turnState, setTurnState] = useState("neutral");
   const [actionStatus, setActionStatus] = useState("[ Combat : Ready to shoot ]")
-  const [isEnemyCard ,setEnemyCard] = useState(true);
 
   //battleHistory
 
@@ -150,10 +149,10 @@ function App() {
 
       <div className="game-title"> <h2>Resident Evil</h2> </div>
 
-      
+
       {/*Enemy Card - Fighter Card*/}
       <div>
-      <FighterCard name="Alpha Zombie" health={enemyHealth} isEnemy ={true} ></FighterCard>
+        <FighterCard name="Alpha Zombie" health={enemyHealth} isEnemy={true} ></FighterCard>
       </div>
 
       {/*Status Bar */}
@@ -161,7 +160,7 @@ function App() {
       <div className="status-banner">{actionStatus}</div>
 
       {/*Player Card - Grace*/}
-      
+
       <FighterCard name="Grace" health={graceHealth} isEnemy={false}></FighterCard>
 
 
@@ -172,17 +171,17 @@ function App() {
       </div>
 
 
-        <Controls
-            onShoot={()=>setTurnState("player")}
-            onHeal ={handleHeal}
-            onClearData={clearSaveData}
-            canShoot={canShoot}
-            canHeal={canHeal}
-            onReset={resetBattle}
-        
-        
-        ></Controls>
-    
+      <Controls
+        onShoot={() => setTurnState("player")}
+        onHeal={handleHeal}
+        onClearData={clearSaveData}
+        canShoot={canShoot}
+        canHeal={canHeal}
+        onReset={resetBattle}
+
+
+      ></Controls>
+
 
 
       <CombatLog combatLogData={combatLog}></CombatLog>

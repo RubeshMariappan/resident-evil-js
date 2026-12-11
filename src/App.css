@@ -27,12 +27,14 @@ body {
     margin-top:0;
     border-bottom:1px solid #2c313a;
     padding-bottom:12px;
+    margin-bottom:15px;
 
 }
 
 /*Fighter Cards Zombie and Grace*/
 
 .fighter-card{
+    margin-top:20px;
     background-color: #1e2229;
     border:1px solid #323842;
     border-radius:8px;
@@ -107,6 +109,7 @@ body {
     margin-top:12px;
     font-size:0.9rem;
     color:#b0b6c0;
+    margin-bottom:12px;
 }
 
 .hp-text{
@@ -193,4 +196,27 @@ body {
     color:#6e7681;
     font-size:0.85rem;
     margin:0;
+}
+
+.merchant-container
+{
+    
+    border : 1px solid #323842;
+    background-color:#1c1f1e;
+    margin : 0 auto;
+    padding : 25px;
+    border-radius:10px;
+    align-items:center;
+
+}
+
+
+
+.items-card
+{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:10px;
+
 }

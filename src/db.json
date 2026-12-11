@@ -1,0 +1,10 @@
+{
+    
+    "merchantWeapons" : [
+
+        {"id" : "1" , "name":"Requiem Handgun","damage":16,"price":100},
+        {"id" : "2" , "name":"W-870 Shotgun","damage":30,"price":250},
+        {"id" : "3" , "name":"Broken Butteryfly","damage":50,"price":500}
+    ] , "stash" : []
+
+}

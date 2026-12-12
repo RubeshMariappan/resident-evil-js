@@ -8,6 +8,7 @@ import FighterCard from "./components/FighterCard.jsx"
 import Controls from "./components/Controls.jsx"
 import CombatLog from "./components/CombatLog.jsx"
 import MechantCard from "./components/MerchantCard.jsx"
+import StashCard from "./components/StashCard.jsx"
 
 function App() {
 
@@ -38,7 +39,8 @@ function App() {
 
   // 7. Merchant Card Vars
 
-  const [money, setMoney] = useState(300);
+  const [money, setMoney] = useState(500);
+
 
 
 
@@ -79,6 +81,7 @@ function App() {
         canHeal={canHeal}
         onReset={resetBattle}
         onMerchant={onMerchant}
+        onStash={()=>setActiveScreen("stash")}
       ></Controls>
 
 
@@ -100,11 +103,36 @@ function App() {
 
       <MechantCard
         onReturn={() => { setActiveScreen("combat") }}
-        onBuy={(item)=>handleBuyWeapon(item)}
+        moneyProp={money}
+        addMoney={()=>{setMoney((prev)=>prev+250)}}
+        reduceMoney={(price)=>{setMoney((prev)=>prev-price)}}
       ></MechantCard>
 
     </div>);
 
+  }
+
+
+  else if(activeScreen === "stash")
+  {
+    content = (
+
+      <div>
+
+        <StashCard 
+
+        onReturn={()=>setActiveScreen("combat")}
+        soldItemMoney = {(price)=>setMoney((prev)=>prev+price/2)
+        }
+        inventoryMoney={money}
+        >
+
+        </StashCard>
+
+      </div>
+
+
+    );
   }
 
 // ALL FUNCTIONS AREA 
@@ -201,16 +229,7 @@ function App() {
 
   }
 
-  // BUY WEAPON FUNCTION 
-
-  function handleBuyWeapon(item)
-  {
-      if(money<item.price) return;
-      console.log(item.name);
-
-      setMoney((prev)=>Math.max(0,prev-item.price));
-
-  }
+  
 
 
 

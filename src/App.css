@@ -207,10 +207,24 @@ body {
     padding : 25px;
     border-radius:10px;
     align-items:center;
+    margin-bottom:20px;
+    margin-top:20px;
 
 }
 
+.stash-container
+{
+    
+    border : 1px solid #323842;
+    background-color:#1e2229;
+    margin : 0 auto;
+    padding : 25px;
+    border-radius:10px;
+    align-items:center;
+    margin-bottom:20px;
+    margin-top:20px;
 
+}
 
 .items-card
 {

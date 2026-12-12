@@ -1,10 +1,35 @@
 {
-    
-    "merchantWeapons" : [
-
-        {"id" : "1" , "name":"Requiem Handgun","damage":16,"price":100},
-        {"id" : "2" , "name":"W-870 Shotgun","damage":30,"price":250},
-        {"id" : "3" , "name":"Broken Butteryfly","damage":50,"price":500}
-    ] , "stash" : []
-
+  "merchantWeapons": [
+    {
+      "id": "1",
+      "name": "Requiem Handgun",
+      "damage": 16,
+      "price": 100,
+      "isBought": true
+    },
+    {
+      "id": "2",
+      "name": "W-870 Shotgun",
+      "damage": 30,
+      "price": 250,
+      "isBought": false
+    },
+    {
+      "id": "3",
+      "name": "Broken Butteryfly",
+      "damage": 50,
+      "price": 500,
+      "isBought": false
+    }
+  ],
+  "stash": [
+    {
+      "name": "Requiem Handgun",
+      "damage": 16,
+      "price": 100,
+      "weaponID": "1",
+      "id": "aGheK0WezAQ"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

@@ -6,19 +6,22 @@ function MerchantCard({onReturn,moneyProp,addMoney,reduceMoney})
 {
 
 const [itemsData,setItemsData] = useState([]);
-
-
 const [errorState,setErrorState] = useState("");
+// To avoid not get in stuck at loading even error thrown , loading is stopped
+const [isLoading,setIsLoading] =useState(false);
+//To Avoid - Double Click Buy Bug
+const [isBuying,setIsBuying] = useState(false);
 
 
 
 useEffect(()=>{
 
 
-    async function fecthWeapons()
+    async function fetchWeapons()
     {
         try{
 
+            setIsLoading(true);
             const response = await fetch("http://localhost:3001/merchantWeapons")
 
             if(!response.ok)
@@ -39,12 +42,16 @@ useEffect(()=>{
             
         }
 
+        finally{
+            setIsLoading(false);
+        }
+
 
 
     }
 
 
-    fecthWeapons();
+    fetchWeapons();
 
 
 },[])
@@ -54,10 +61,11 @@ useEffect(()=>{
 
   async function handleBuyWeapon(item)
   {
-      if(moneyProp<item.price) return;
+      if(moneyProp<item.price || isBuying === true ) return;
 
       console.log(item.name);
 
+      setIsBuying(true);
 
       try{
 
@@ -70,7 +78,7 @@ useEffect(()=>{
           throw new Error("Failed to buy this weapon");
         }
 
-        const newStashItem = await response.json();
+       
         
   
 
@@ -87,7 +95,7 @@ useEffect(()=>{
       
         
         reduceMoney(item.price);
-        const newItemsData = await updateRes.json();
+        
 
         setItemsData(
             (prev) => prev.map((weapon)=>weapon.id===item.id ? {...weapon,isBought:true}:weapon)
@@ -101,6 +109,10 @@ useEffect(()=>{
       {
 
         console.log(error);
+      }
+
+      finally{
+        setIsBuying(false);
       }
      
 
@@ -129,7 +141,7 @@ useEffect(()=>{
                 
                <p>
                 
-                <button disabled={item.isBought} onClick={()=>{handleBuyWeapon(item)}}> {item.isBought ? "Owned" : "Buy"} </button>
+                <button className="btn-merchantArea"disabled={item.isBought || moneyProp<item.price} onClick={()=>{handleBuyWeapon(item)}}> {item.isBought ? "Owned" : "Buy"} </button>
                 
                 
                 </p>
@@ -138,11 +150,13 @@ useEffect(()=>{
 
 
             })}
-          
-            <button onClick={onReturn}>Return to Combat</button>
-            <button onClick={addMoney}>Debug-AddMoney</button>
 
-            
+            <div className="controls">
+          
+            <button className="btn-merchantArea" onClick={onReturn}>Return to Combat</button>
+            <button className="btn-merchantArea" onClick={addMoney}>Debug-AddMoney</button>
+
+            </div>
 
 
         </div>

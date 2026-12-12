@@ -12,7 +12,7 @@
       "name": "W-870 Shotgun",
       "damage": 30,
       "price": 250,
-      "isBought": false
+      "isBought": true
     },
     {
       "id": "3",
@@ -28,7 +28,14 @@
       "damage": 16,
       "price": 100,
       "weaponID": "1",
-      "id": "aGheK0WezAQ"
+      "id": "WrQf0B9DtgI"
+    },
+    {
+      "name": "W-870 Shotgun",
+      "damage": 30,
+      "price": 250,
+      "weaponID": "2",
+      "id": "RCZmataW_YI"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

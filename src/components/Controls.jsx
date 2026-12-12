@@ -18,8 +18,8 @@ function Controls({onHeal,onShoot,onReset,onClearData,canHeal,canShoot,onMerchan
           <button className="btn btn-heal" onClick={onHeal} disabled={!canHeal}>Heal</button>
           <button className="btn btn-secondary" onClick={onClearData}>Clear Saved Data</button>
           <button className="btn btn-secondary" onClick={onReset}>Reset Battle</button>
-          <button className="btn btn-secondary" onClick={onMerchant}>Merchant</button>
-          <button className="btn btn-secondary" onClick={onStash}>Stash</button>
+          <button className="btn btn-secondary" onClick={onMerchant} disabled={!canShoot}>Merchant</button>
+          <button className="btn btn-secondary" onClick={onStash}disabled={!canShoot}>Stash</button>
 
         
       </div>
